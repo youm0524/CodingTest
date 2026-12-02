@@ -1,51 +1,23 @@
 import java.util.*;
 class Solution {
-    static int dunLen;
-    static int max;
-    static int K;
-    static int[][] dungeon;
     static boolean[] visited;
+    static int answer = 0;
     public int solution(int k, int[][] dungeons) {
-        int answer = -1;
-        K = k;
-        dungeon = dungeons;
-        dunLen = dungeons.length;
-        visited = new boolean[dunLen];
-        max = Integer.MIN_VALUE;
-        List<Integer> list = new ArrayList<>();
-        dfs(list);
-        //System.out.println(max);
-        return max;
+        visited = new boolean[dungeons.length];
+        int cnt = 0;
+        dfs(k, cnt, dungeons);
+        
+        return answer;
     }
-    public void dfs(List<Integer> list){
-        if(list.size()==dunLen){
-            max = Math.max(max,check(dungeon, list));
-            //System.out.println(max);
-            return;
-        }
-        for(int i = 0; i<dunLen; i++){
+    public void dfs(int k, int cnt, int[][] dungeons){
+        answer = Math.max(cnt, answer);
+        for(int i = 0; i<dungeons.length; i++){
             if(visited[i])continue;
-            list.add(i);
-            visited[i]=true;
-            dfs(list);
-            list.remove(list.size()-1);
+            if(dungeons[i][0]>k)continue;
+            visited[i] = true;
+            dfs(k-dungeons[i][1], cnt+1, dungeons);
+            //System.out.println(cnt);
             visited[i] = false;
         }
-    }
-    public int check(int[][] dungeons, List<Integer> list){
-        int remain = K;
-        int cnt = 0;
-        
-        for(int i : list){
-            if(remain>= dungeons[i][0]){
-                remain-=dungeons[i][1];
-                cnt++;
-                //System.out.println(cnt);
-            }else{
-                return cnt;
-            }
-        }
-        //System.out.println(cnt);
-        return cnt;
     }
 }
