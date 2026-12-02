@@ -1,20 +1,15 @@
 import java.util.*;
-
 class Solution {
     public int solution(int[] nums) {
         int answer = 0;
-        int sum = 0;
-        int N = nums.length/2;
-        HashMap<Integer, Integer> maps = new HashMap<>();
-        for(int i : nums){
-            maps.put(i, maps.getOrDefault(i,0)+1);
-            
+        int n = nums.length;
+        Map<Integer, Integer> map = new HashMap<>();
+        
+        for(int num : nums){
+            map.put(num, map.getOrDefault(num,0)+1);
         }
-        
-        if(maps.size()>=N) answer = N;
-        else answer = maps.size();
-        
-        
+        //System.out.println(map.size());
+        answer = Math.min(n/2, map.size());
         return answer;
     }
 }
