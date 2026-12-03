@@ -57,6 +57,9 @@ public class Main {
 
     }
     public static void dfs(int start, List<Integer> list, int[] total, boolean[] visited){
+        // 가지치기
+        if(total[4] >= answer) return;
+        
         if(total[0]>=min[0] && total[1]>=min[1]&&total[2]>=min[2]&&total[3]>=min[3]){
             if(answer > total[4]){
                 answer = total[4];
