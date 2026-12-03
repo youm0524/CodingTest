@@ -1,46 +1,49 @@
 import java.util.*;
+
 class Solution {
-    static ArrayList<Integer>[] graph;
-    static int min;
     public int solution(int n, int[][] wires) {
-        graph = new ArrayList[n+1];
-        min = Integer.MAX_VALUE;
-        for(int i = 1; i<=n; i++){
-            graph[i] = new ArrayList<>();
+        int answer = Integer.MAX_VALUE;
+        //양방향 그래프 선언과 초기화
+        List<List<Integer>> graph = new ArrayList<>();
+        for(int i = 0; i<=n; i++){
+            graph.add(new ArrayList<>());
         }
-        for(int i= 0; i<wires.length; i++){
-            graph[wires[i][0]].add(wires[i][1]);
-            graph[wires[i][1]].add(wires[i][0]);
+        for(int[] wire : wires){
+            int a = wire[0];
+            int b = wire[1];
+            graph.get(a).add(b);
+            graph.get(b).add(a);
         }
-        for(int i = 0; i<wires.length; i++){
-            int v1 = wires[i][0];
-            int v2 = wires[i][1];
-            graph[v1].remove(Integer.valueOf(v2));
-            graph[v2].remove(Integer.valueOf(v1));
+        
+        //간선을 끊어준다고 생각
+        for(int[] wire : wires){
+            int cnt = 1;
+            int a = wire[0];
+            int b = wire[1];
+            List<Integer> li = graph.get(a);
+            boolean[] visited = new boolean[n+1];
+            Queue<Integer> queue = new LinkedList<>();
+            queue.add(a);
+            visited[a] = true;
             
-            boolean[] visited = new boolean[n + 1];
             
-            int cnt = dfs(1, visited);
-            
-            int diff = Math.abs(cnt - (n - cnt));
-            min = Math.min(min, diff);
-            
-            graph[v1].add(v2);
-            graph[v2].add(v1);
-            
-        }
-        return min;
-    }
-    public int dfs(int node, boolean[] visited){
-        visited[node] = true;
-        int cnt = 1;
-        for(int next : graph[node]){
-            if(!visited[next]){
-                cnt+=dfs(next, visited);
+            while(!queue.isEmpty()){
+                int start = queue.poll();
+                List<Integer> cur = graph.get(start);
+                for(int c : cur){
+                    if(start == a && c == b) continue;
+                    if(start == b && c == a) continue;
+                    if(!visited[c]){
+                        queue.add(c);
+                        visited[c] = true;
+                        cnt++;
+                    }
+                }
             }
+            int diff = Math.abs(cnt - (n - cnt));
+            answer = Math.min(answer, diff);
         }
         
-        return cnt;
-        
+        return answer;
     }
 }
