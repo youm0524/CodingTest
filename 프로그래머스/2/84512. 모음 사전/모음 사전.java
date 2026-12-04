@@ -1,24 +1,25 @@
 class Solution {
-    static int count = 0;
+    static char[] arr = {'A','E','I','O','U'};
     static int answer;
-    static String[] words = new String[]{"A","E","I","O","U"};
+    static int cnt;
     public int solution(String word) {
         answer = 0;
         dfs("",word);
-        return answer;
+        return answer-1;
     }
-    public void dfs(String cur, String word){
-        if(cur.length()>0){
-            count++;
-            if(cur.equals(word)){
-                answer = count;
-                return;
-            }
+    public void dfs(String s, String word){
+        cnt++;
+        //종료 조건
+        if(s.equals(word)){
+            answer = cnt;
+            return;
         }
-        if(cur.length()==5)return;
-        for(int i = 0; i<words.length; i++){
-            dfs(cur + words[i],word);
+        //길이가 5일때
+        if(s.length()==5){
+            return;
         }
-        
+        for(int i = 0; i<5; i++){
+            dfs(s+arr[i],word);
+        }
     }
 }
