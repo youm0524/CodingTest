@@ -1,16 +1,21 @@
 class Solution {
     static int answer;
     public int solution(int[] numbers, int target) {
-        dfs(numbers, target, 0, 0);        
+        answer = 0;
+        dfs(0, numbers, 0,target);
         return answer;
     }
     
-    public void dfs(int[] numbers, int target, int depth, int sum){
-        if(depth==numbers.length){
-            if(sum == target)answer++;
+    public void dfs(int sum, int[] numbers, int idx, int target){
+        //종료 조건
+        if(idx == numbers.length){
+            if(sum==target){
+                answer+=1;
+            }   
             return;
         }
-        dfs(numbers, target,depth+1, sum+numbers[depth]);
-        dfs(numbers, target,depth+1, sum-numbers[depth]);
+        
+        dfs(sum+numbers[idx], numbers, idx+1, target);
+        dfs(sum-numbers[idx], numbers, idx+1, target);
     }
 }
