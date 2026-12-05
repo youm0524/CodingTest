@@ -4,16 +4,18 @@ with a as (
 from USER_INFO UI, ONLINE_SALE OS
 where year(UI.joined) = 2021
 and UI.user_id = OS.user_id
+), 
+b as(
+    select count(*) as total
+    from user_info
+    where year(joined)=2021
 )
 
 select YEAR(sales_date) AS YEAR,
        MONTH(sales_date) AS MONTH,
        count(distinct user_id) as PURCHASED_USERS, 
        round(
-           count(distinct user_id)/
-             (SELECT COUNT(*)
-            FROM USER_INFO
-            WHERE YEAR(JOINED) = 2021), 1
+           count(distinct user_id)/(select total from b), 1
        ) as PUCHASED_RATIO
 from a
 group by year(sales_date), month(sales_date)
